@@ -35,6 +35,10 @@ permission to use it. Continue to respect user authority and project instruction
 - Nix store paths, when present through host tools, are immutable.
 - OpenCode launches are guarded by Devbox's command and plugin-integrity checks.
   Treat a guard failure as a boundary to report, not bypass.
+- pi-subagents worktrees default to a `worktrees/` folder beside the project,
+  which is read-only inside Devbox. Before requesting `worktree: true`, ask the
+  user to relaunch with `PI_SUBAGENTS_WORKTREE_DIR` pointing inside the project
+  (for example `.pi/subagents/worktrees`) or with `--add-rw` for that folder.
 
 ## Git policy
 

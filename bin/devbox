@@ -3147,6 +3147,12 @@ PI_AGENT_STATE_SUBDIRS=(
     workspaces
     providers
     state
+    # pi-subagents writes under the agent root: missions store, version
+    # marker and run journal, saved profiles, user-scoped agent memory.
+    missions
+    pi-subagents
+    profiles
+    agent-memory
 )
 # TODO(devbox-plugin-integrity): validate Pi extensions/packages before startup,
 # including symlink containment, manifests, entry points, and a private fingerprint cache.

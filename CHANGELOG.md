@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Actions CI running the lint/format/test gates on ubuntu-latest.
 - VHS demo tapes wrapping real `devbox` invocations.
 
+### Changed
+
+- Pi integration: pi-subagents state under the agent root (`missions/`,
+  `pi-subagents/`, `profiles/`, `agent-memory/`) joins the machine-local
+  writable closure instead of mounting read-only or falling on the per-run
+  tmpfs.
+
 ## [0.2.0] - 2026-10-30
 
 ### Added

@@ -94,7 +94,11 @@ is used. System paths and host paths outside explicit mounts remain read-only
 or absent. Pi credentials and development state, OpenCode development state,
 host-tool caches, AWS, clipboard, SSH, terminal, and optional GUI integrations
 share one developer box; other Pi configuration stays read-only unless
-`--allow-pi-config` is explicit.
+`--allow-pi-config` is explicit. pi-subagents state under the Pi agent root
+(`missions/`, `pi-subagents/`, `profiles/`, `agent-memory/`) shares that
+writable closure. Its worktrees default to a `worktrees/` folder beside the
+project, outside the writable target: pass `PI_SUBAGENTS_WORKTREE_DIR` pointing
+inside the target, or `--add-rw` it, before requesting `worktree: true`.
 
 A linked worktree target mounts its git metadata transparently: the `.git`
 gitfile points at the worktree gitdir, and its `commondir` names the main

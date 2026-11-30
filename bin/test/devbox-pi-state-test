@@ -122,7 +122,7 @@ assert_sequence_absent() {
 LOCAL_HOME="${TEST_ROOT}/local-home"
 LOCAL_AGENT="${LOCAL_HOME}/.pi/agent"
 LOCAL_PROJECT="${TEST_ROOT}/local-project"
-mkdir -p -- "${LOCAL_AGENT}/trust" "${LOCAL_AGENT}/scripts" "${LOCAL_PROJECT}"
+mkdir -p -- "${LOCAL_AGENT}/trust" "${LOCAL_AGENT}/scripts" "${LOCAL_AGENT}/missions" "${LOCAL_PROJECT}"
 printf '{}\n' >"${LOCAL_AGENT}/settings.json"
 printf '{"trusted":false}\n' >"${LOCAL_AGENT}/trust.json"
 printf '#!/usr/bin/env bash\n' >"${LOCAL_AGENT}/scripts/helper"
@@ -136,6 +136,11 @@ pass 'real local trust state is permission-normalized'
 assert_sequence 'real local trust directory is writable' --bind "${LOCAL_AGENT}/trust" "${LOCAL_AGENT}/trust"
 assert_sequence 'real local trust file is writable' --bind "${LOCAL_AGENT}/trust.json" "${LOCAL_AGENT}/trust.json"
 assert_sequence 'Pi scripts are visible read-only' --ro-bind "${LOCAL_AGENT}/scripts" "${LOCAL_AGENT}/scripts"
+assert_sequence 'pi-subagents missions are writable' --bind "${LOCAL_AGENT}/missions" "${LOCAL_AGENT}/missions"
+assert_sequence_absent 'pi-subagents missions are never mounted read-only as an unclaimed entry' \
+    --ro-bind "${LOCAL_AGENT}/missions" "${LOCAL_AGENT}/missions"
+assert_sequence 'an absent pi-subagents profile leaf is created and bound writable' --bind "${LOCAL_AGENT}/profiles" "${LOCAL_AGENT}/profiles"
+[[ -d "${LOCAL_AGENT}/profiles" ]] || fail 'absent pi-subagents profile leaf was not created on the host'
 
 # A stale writable leaf is rejected before its target or an independent state
 # root can be changed.
@@ -238,6 +243,7 @@ load_capture
 [[ "$(<"${LINK_PORTABLE_SESSIONS}/sentinel")" == portable-session ]] || fail 'portable session state was changed'
 [[ "$(<"${LINK_AGENT_REAL}/trust.json")" == '{"portable":true}' ]] || fail 'portable trust file was changed'
 assert_sequence 'whole-agent sessions use machine-local state' --bind "${LINK_STATE}/sessions" "${LINK_AGENT_REAL}/sessions"
+assert_sequence 'whole-agent pi-subagents missions use machine-local state' --bind "${LINK_STATE}/missions" "${LINK_AGENT_REAL}/missions"
 assert_sequence_absent 'whole-agent sessions never bind the portable source writable' --bind "${LINK_PORTABLE_SESSIONS}" "${LINK_AGENT_REAL}/sessions"
 assert_sequence 'whole-agent scripts remain portable and read-only' --ro-bind "${LINK_AGENT_REAL}/scripts" "${LINK_AGENT_REAL}/scripts"
 assert_sequence_absent 'portable trust file is not exposed by the default closure' --ro-bind "${LINK_AGENT_REAL}/trust.json" "${LINK_AGENT_REAL}/trust.json"

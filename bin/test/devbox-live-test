@@ -624,12 +624,13 @@ PY
         fi
 
         # shellcheck disable=SC2016 # $PI_CODING_AGENT_DIR must expand inside the sandboxed shell.
-        output="$(run_validation_devbox -- "${test_project}" -q --backend bwrap -x /bin/bash --noprofile --norc -lc 'for d in sessions auth trust models metadata cache projects workspaces providers state tasks status todos plans jobs runs ui statusline; do printf ok > "$PI_CODING_AGENT_DIR/$d/devbox-validation" || exit 1; done; printf PI_STATE_OK' 2>&1 || true)"
+        output="$(run_validation_devbox -- "${test_project}" -q --backend bwrap -x /bin/bash --noprofile --norc -lc 'for d in sessions auth trust models metadata cache projects workspaces providers state tasks status todos plans jobs runs ui statusline missions pi-subagents profiles agent-memory; do printf ok > "$PI_CODING_AGENT_DIR/$d/devbox-validation" || exit 1; done; printf PI_STATE_OK' 2>&1 || true)"
         if [[ "${output}" == 'PI_STATE_OK' ]] && [[ -f "${test_home}/.pi/agent/sessions/devbox-validation" ]] &&
             [[ -f "${test_home}/.pi/agent/auth/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/cache/devbox-validation" ]] &&
             [[ -f "${test_home}/.pi/agent/projects/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/workspaces/devbox-validation" ]] &&
             [[ -f "${test_home}/.pi/agent/providers/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/state/devbox-validation" ]] &&
-            [[ -f "${test_home}/.pi/agent/tasks/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/statusline/devbox-validation" ]]; then
+            [[ -f "${test_home}/.pi/agent/tasks/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/statusline/devbox-validation" ]] &&
+            [[ -f "${test_home}/.pi/agent/missions/devbox-validation" ]] && [[ -f "${test_home}/.pi/agent/profiles/devbox-validation" ]]; then
             validation_pass 'Test E.3 PASS: role-based Pi runtime/status state subdirectories are writable'
         else
             validation_fail "Test E.3 FAIL: role-based Pi runtime/status state was not writable (${output})"
