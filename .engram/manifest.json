@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "chunks": [
+    {
+      "id": "b994de41",
+      "created_by": "aemonge",
+      "created_at": "2026-12-02T15:20:57.939251854Z",
+      "sessions": 3,
+      "memories": 6,
+      "prompts": 29
+    },
+    {
+      "id": "83460f6c",
+      "created_by": "aemonge",
+      "created_at": "2026-12-02T15:59:24.560793678Z",
+      "sessions": 2,
+      "memories": 0,
+      "prompts": 4
+    },
+    {
+      "id": "cf1ff74c",
+      "created_by": "aemonge",
+      "created_at": "2026-12-02T16:05:59.247578211Z",
+      "sessions": 0,
+      "memories": 0,
+      "prompts": 1
+    }
+  ]
+}
