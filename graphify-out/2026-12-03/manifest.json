@@ -1,0 +1,182 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1796224852.1586697,
+    "seen": 1796224857.200057,
+    "ast_hash": "dbbce6ca2a3a0a724d0990cabdb2f5ae",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1796224852.1586697,
+    "seen": 1796224857.2000692,
+    "ast_hash": "7ad897754beb5481987a2e16ba40ad7b",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796224852.1586697,
+    "seen": 1796224857.2000742,
+    "ast_hash": "677d94aac5d22b18f036535b19edba22",
+    "semantic_hash": ""
+  },
+  "bin/devbox-agent-context.md": {
+    "mtime": 1796224852.160451,
+    "seen": 1796224857.2000768,
+    "ast_hash": "6f81f59d5e73df7cccd0aa2794d52531",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-30-pi-subagents-writable-state.md": {
+    "mtime": 1796224852.1633816,
+    "seen": 1796224857.2000794,
+    "ast_hash": "5304d409b80d34b08a721f69bca56945",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-remove-config-openspec-mount/.openspec.yaml": {
+    "mtime": 1796224852.1639504,
+    "seen": 1796224857.2000813,
+    "ast_hash": "fcc3881ba000e226b672dc6c730448db",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-remove-config-openspec-mount/plan.md": {
+    "mtime": 1796224852.1639504,
+    "seen": 1796224857.2000837,
+    "ast_hash": "e13e98fbf1ad3017bc021d5beee58457",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/.openspec.yaml": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000859,
+    "ast_hash": "eb16e0f2f83c40be30a38b673fa43230",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/1-brainstorm.md": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000875,
+    "ast_hash": "8bc4a9425c1a26c25d0faf0df8c7af81",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/2-investigate.md": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000895,
+    "ast_hash": "8955d24e256240834b474816581b2d31",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/3-plan.md": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000911,
+    "ast_hash": "0e5b4c3bac0e90ccf9ba9e733eaca35c",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/4-execute.md": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000935,
+    "ast_hash": "3738cf25badc3d6e27d0c462b9113c26",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/.openspec.yaml": {
+    "mtime": 1796224852.1641455,
+    "seen": 1796224857.2000954,
+    "ast_hash": "ae3527bcdb02a5b0c24e9101c8631c67",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/1-brainstorm.md": {
+    "mtime": 1796224852.164579,
+    "seen": 1796224857.2000973,
+    "ast_hash": "8c956fe0c5d076825025aee92e8195c7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/2-investigate.md": {
+    "mtime": 1796224852.164579,
+    "seen": 1796224857.2000992,
+    "ast_hash": "165d5d5d2c80995337ee337adffa1ee1",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/3-plan.md": {
+    "mtime": 1796224852.164579,
+    "seen": 1796224857.200101,
+    "ast_hash": "6803b2b3ecba29e9cc08d72544fcf889",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/4-execute.md": {
+    "mtime": 1796224852.164579,
+    "seen": 1796224857.2001028,
+    "ast_hash": "a5bf92866b0e2cb37253a53d655f3fcd",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/.openspec.yaml": {
+    "mtime": 1796224852.164579,
+    "seen": 1796224857.2001047,
+    "ast_hash": "083044fda835ef498a0a8efa2447f553",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/1-brainstorm.md": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.2001064,
+    "ast_hash": "6c2e862471b124f0b7966a9cb3f0f7b4",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/2-investigate.md": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.2001083,
+    "ast_hash": "91b95beb468bdc48ab1217c6e22a09d7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/3-plan.md": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.2001104,
+    "ast_hash": "ec8d15d3c2e82968c37ac991462da5d7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/4-execute.md": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.2001123,
+    "ast_hash": "59c8a39583a605501120bfe0714504c2",
+    "semantic_hash": ""
+  },
+  "openspec/config.yaml": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.200115,
+    "ast_hash": "1e5a0703127b519e56851ed4b5155217",
+    "semantic_hash": ""
+  },
+  "openspec/learnings/debt.md": {
+    "mtime": 1796224852.164918,
+    "seen": 1796224857.2001166,
+    "ast_hash": "498667029108f833e4d982af8d85248c",
+    "semantic_hash": ""
+  },
+  "openspec/schemas/micro/schema.yaml": {
+    "mtime": 1796224852.1656158,
+    "seen": 1796224857.2001183,
+    "ast_hash": "f7a5992bb4bb71134c743dea09aaeecb",
+    "semantic_hash": ""
+  },
+  "openspec/schemas/micro/templates/plan.md": {
+    "mtime": 1796224852.1657083,
+    "seen": 1796224857.2001202,
+    "ast_hash": "9d9976e9270190eae4c47795d092a7ff",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/context.md": {
+    "mtime": 1796224852.1729307,
+    "seen": 1796224857.2001226,
+    "ast_hash": "22445b009b8cb78426d62eeecbc6e9ea",
+    "semantic_hash": ""
+  },
+  "logo.png": {
+    "mtime": 1796224852.1633816,
+    "seen": 1796224857.2001245,
+    "ast_hash": "9afb183c8bc24958856c18c7cde9a107",
+    "semantic_hash": ""
+  },
+  "tapes/out/install.gif": {
+    "mtime": 1796224852.1674633,
+    "seen": 1796224857.2001264,
+    "ast_hash": "f7cd12d3228ba99290a8280a05fb3ca8",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md": {
+    "mtime": 1796296666.5645237,
+    "seen": 1796296671.0059152,
+    "ast_hash": "1d48b98af13823b5d831d725c619b00d",
+    "semantic_hash": ""
+  }
+}
