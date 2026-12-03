@@ -9,6 +9,7 @@ readonly PROGRAM_NAME="bench"
 REPO_ROOT="$(cd -- "$(dirname -- "$(realpath "${BASH_SOURCE[0]}")")/.." && pwd -P)"
 readonly REPO_ROOT
 readonly DEVBOX="${REPO_ROOT}/bin/devbox"
+readonly CENSUS="${REPO_ROOT}/scripts/bench-census.py"
 readonly TARGET="${DEVBOX_BENCH_TARGET:-/tmp}"
 
 error() {
@@ -43,66 +44,18 @@ trap 'rm -rf -- "${census_tmp}"' EXIT
 # LINENO in PS4 lets the hot-lines report attribute traced time to source lines.
 PS4='+T ${EPOCHREALTIME} ${LINENO}: ' DEVBOX_FORCE_PROBE=1 bash -x "${DEVBOX}" /bin/true -- "${TARGET}" -q \
     >/dev/null 2>"${census_tmp}/trace.txt" || true
-python3 - "${census_tmp}/trace.txt" <<'PYEOF'
-import re
-import sys
+python3 "${CENSUS}" "${census_tmp}/trace.txt" "${DEVBOX}"
 
-external = (
-    "mkdir ", "base64", "chmod", "mktemp", "mv ", "grep ", "stat ", "realpath",
-    "readlink", "python3", "node ", "jq ", "ps ", "cp ", "date ", "uname",
-    "command -v", "find ", "sort ", "bwrap ", "ssh ", "git ", "tee ",
-)
-counts = {}
-phase = "(pre-phase)"
-phase_forks = {}
-total_lines = 0
-first_t = last_t = None
-for raw in open(sys.argv[1], errors="replace"):
-    m = re.match(r"^\+T ([0-9.]+) (.*)", raw)
-    if not m:
-        continue
-    total_lines += 1
-    t = float(m.group(1))
-    content = m.group(2)
-    first_t = first_t if first_t is not None else t
-    last_t = t
-    label = re.search(r"trace_startup '([^']+)'", content)
-    if label:
-        phase = label.group(1)
-    for token in external:
-        if content.startswith(token) or f"$( {token.strip()}" in content:
-            counts[token.strip()] = counts.get(token.strip(), 0) + 1
-            phase_forks.setdefault(phase, {}).setdefault(token.strip(), 0)
-            phase_forks[phase][token.strip()] += 1
-            break
-print(f"trace lines: {total_lines}, span: {(last_t - first_t) * 1000:.0f}ms (inflated by tracing)")
-for name, count in sorted(counts.items(), key=lambda kv: -kv[1])[:15]:
-    print(f"  {count:4d}x  {name}")
-print("per-phase fork attribution:")
-for phase, pk in phase_forks.items():
-    total = sum(pk.values())
-    top = ", ".join(f"{v}x {k}" for k, v in sorted(pk.items(), key=lambda kv: -kv[1])[:6])
-    print(f"  [{phase}] {total} forks: {top}")
+# `--version` passes through the in-box pi guard and pi exits on its own; pi's
+# own init would pollute the launcher wall time, so this path gets no hyperfine.
+section "fork census — devbox pi (PS4, forced probe — fork structure, uncached discovery)"
+PS4='+T ${EPOCHREALTIME} ${LINENO}: ' DEVBOX_FORCE_PROBE=1 bash -x "${DEVBOX}" pi --version -- "${TARGET}" -q \
+    >/dev/null 2>"${census_tmp}/pi-trace.txt" || true
+python3 "${CENSUS}" "${census_tmp}/pi-trace.txt" "${DEVBOX}"
 
-# Hot-lines report: biggest traced-time gaps attributed to the preceding
-# source line. Tracing inflates absolute values ~5-10x; relative shares
-# still identify interpreter-hot functions reliably.
-gaps = []
-prev_t = None
-prev_line = None
-for raw in open(sys.argv[1], errors="replace"):
-    m = re.match(r"^\+T ([0-9.]+) (\d+): (.*)", raw)
-    if not m:
-        continue
-    t = float(m.group(1))
-    if prev_t is not None:
-        gaps.append(((t - prev_t) * 1000, prev_line, prev_content[:90]))
-    prev_t, prev_line, prev_content = t, int(m.group(2)), m.group(3)
-gaps.sort(reverse=True)
-print("hot lines (traced-ms, inflated — compare shares, not absolutes):")
-for d, lineno, content in gaps[:12]:
-    print(f"  {d:7.1f}ms L{lineno}: {content}")
-PYEOF
+section "startup phase trace — devbox pi (real caches — warm-up keeps this off the cold path)"
+"${DEVBOX}" pi --version -- "${TARGET}" -q >/dev/null 2>&1 || true
+{ DEVBOX_TRACE_STARTUP=1 "${DEVBOX}" pi --version -- "${TARGET}" -q >/dev/null; } 2>&1 || true
 
 section "startup phase trace (real caches — warm-up keeps this off the cold path)"
 "${DEVBOX}" /bin/true -- "${TARGET}" -q >/dev/null 2>&1 || true
