@@ -865,7 +865,7 @@
       "node_kind": "heading",
       "norm_label": "development",
       "source_file": "README.md",
-      "source_location": "L154"
+      "source_location": "L158"
     },
     {
       "id": "readme_filesystem_boundary",
@@ -901,7 +901,7 @@
       "node_kind": "heading",
       "norm_label": "license",
       "source_file": "README.md",
-      "source_location": "L174"
+      "source_location": "L179"
     },
     {
       "id": "readme_performance",
@@ -949,7 +949,7 @@
       "node_kind": "heading",
       "norm_label": "showcase",
       "source_file": "README.md",
-      "source_location": "L147"
+      "source_location": "L151"
     },
     {
       "id": "readme_usage",
@@ -974,6 +974,138 @@
       "norm_label": "what's in the box",
       "source_file": "README.md",
       "source_location": "L126"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms",
+      "label": "2026-12-03-devbox-pi-launch-fork-storms.md",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "page",
+      "norm_label": "2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_decisions",
+      "label": "Decisions",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "decisions",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L29"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "label": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L1"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_evidence_read_only_scout_2026_12_03_head_39fafce",
+      "label": "Evidence (read-only scout, 2026-12-03, HEAD 39fafce)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "evidence (read-only scout, 2026-12-03, head 39fafce)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L11"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_gate_host_baseline_human_runs",
+      "label": "Gate \u2014 host baseline (Human runs)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "gate \u2014 host baseline (human runs)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L80"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_goal",
+      "label": "Goal",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "goal",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L5"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_host_after_phase_a_2026_12_03_head_39fafce_working_tree_bin_devbox_35_12_census_repaired",
+      "label": "Host after phase A \u2014 2026-12-03, HEAD 39fafce + working tree (`bin/devbox` +35/\u221212, census repaired)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "host after phase a \u2014 2026-12-03, head 39fafce + working tree (`bin/devbox` +35/\u221212, census repaired)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L161"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_host_baseline_before_phase_a_2026_12_03_head_39fafce_idle_enough_\u03c3_14_ms",
+      "label": "Host baseline (before phase A) \u2014 2026-12-03, HEAD 39fafce, idle enough (\u03c3 14 ms)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "host baseline (before phase a) \u2014 2026-12-03, head 39fafce, idle enough (\u03c3 14 ms)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L112"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_phase_a_remove_fork_storms_1_3_bin_devbox",
+      "label": "Phase A \u2014 remove fork storms 1\u20133 (`bin/devbox`)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "phase a \u2014 remove fork storms 1\u20133 (`bin/devbox`)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L89"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_phase_b_make_the_instrument_honest_scripts_bench",
+      "label": "Phase B \u2014 make the instrument honest (`scripts/bench`)",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "phase b \u2014 make the instrument honest (`scripts/bench`)",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L49"
+    },
+    {
+      "id": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_receipts",
+      "label": "Receipts",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "devbox `pi` launch: repair the bench census, then remove the top three fork storms",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "receipts",
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L110"
     },
     {
       "id": "openspec_changes_archive_2026_11_24_worktree_gitfile_mount_3_plan",
@@ -1448,7 +1580,7 @@
       "label": "CHANGELOG.md",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "page",
       "norm_label": "changelog.md",
@@ -1460,19 +1592,19 @@
       "label": "[0.2.0] - 2026-10-30",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "[0.2.0] - 2026-10-30",
       "source_file": "CHANGELOG.md",
-      "source_location": "L29"
+      "source_location": "L40"
     },
     {
       "id": "changelog_added",
       "label": "Added",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "added",
@@ -1480,35 +1612,35 @@
       "source_location": "L10"
     },
     {
-      "id": "changelog_added_31",
+      "id": "changelog_added_42",
       "label": "Added",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "added",
       "source_file": "CHANGELOG.md",
-      "source_location": "L31"
+      "source_location": "L42"
     },
     {
       "id": "changelog_changed",
       "label": "Changed",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "changed",
       "source_file": "CHANGELOG.md",
-      "source_location": "L22"
+      "source_location": "L24"
     },
     {
       "id": "changelog_changelog",
       "label": "Changelog",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "changelog",
@@ -1516,11 +1648,23 @@
       "source_location": "L1"
     },
     {
+      "id": "changelog_fixed",
+      "label": "Fixed",
+      "_origin": "ast",
+      "community": 7,
+      "community_name": "[Unreleased]",
+      "file_type": "document",
+      "node_kind": "heading",
+      "norm_label": "fixed",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L35"
+    },
+    {
       "id": "changelog_unreleased",
       "label": "[Unreleased]",
       "_origin": "ast",
       "community": 7,
-      "community_name": "Changelog",
+      "community_name": "[Unreleased]",
       "file_type": "document",
       "node_kind": "heading",
       "norm_label": "[unreleased]",
@@ -1730,13 +1874,13 @@
     },
     {
       "source": "changelog_0_2_0_2026_10_30",
-      "target": "changelog_added_31",
+      "target": "changelog_added_42",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L31",
+      "source_location": "L42",
       "weight": 1.0
     },
     {
@@ -1747,7 +1891,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L29",
+      "source_location": "L40",
       "weight": 1.0
     },
     {
@@ -1780,7 +1924,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "CHANGELOG.md",
-      "source_location": "L22",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "changelog_unreleased",
+      "target": "changelog_fixed",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "CHANGELOG.md",
+      "source_location": "L35",
       "weight": 1.0
     },
     {
@@ -1858,6 +2013,116 @@
       "confidence_score": 1.0,
       "source_file": "docs/superpowers/plans/2026-11-30-pi-subagents-writable-state.md",
       "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_evidence_read_only_scout_2026_12_03_head_39fafce",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_receipts",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L110",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_decisions",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_phase_b_make_the_instrument_honest_scripts_bench",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L49",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_goal",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_gate_host_baseline_human_runs",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L80",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_devbox_pi_launch_repair_the_bench_census_then_remove_the_top_three_fork_storms",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_phase_a_remove_fork_storms_1_3_bin_devbox",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L89",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_receipts",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_host_baseline_before_phase_a_2026_12_03_head_39fafce_idle_enough_\u03c3_14_ms",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L112",
+      "weight": 1.0
+    },
+    {
+      "source": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_receipts",
+      "target": "docs_superpowers_plans_2026_12_03_devbox_pi_launch_fork_storms_host_after_phase_a_2026_12_03_head_39fafce_working_tree_bin_devbox_35_12_census_repaired",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md",
+      "source_location": "L161",
       "weight": 1.0
     },
     {
@@ -2902,7 +3167,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L147",
+      "source_location": "L151",
       "weight": 1.0
     },
     {
@@ -2913,7 +3178,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L154",
+      "source_location": "L158",
       "weight": 1.0
     },
     {
@@ -2935,7 +3200,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L174",
+      "source_location": "L179",
       "weight": 1.0
     },
     {
@@ -2984,5 +3249,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "20e224dc892b37fbb2dffe92afcd144ff9eeb7ef"
+  "built_at_commit": "39fafcec6ec1234d46e34beed621858ea97a14ae"
 }

@@ -1,17 +1,17 @@
-# Graph Report - devbox  (2026-12-02)
+# Graph Report - devbox  (2026-12-03)
 
 ## Corpus Check
-- 46 files · ~93,559 words
+- 49 files · ~96,116 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 14 file(s) not represented in the graph (top: (none) 7, .bats 4, .tape 3)
+- Unclassified: 18 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 3)
 
 ## Summary
-- 139 nodes · 119 edges · 20 communities (19 shown, 1 thin omitted)
+- 151 nodes · 130 edges · 21 communities (20 shown, 1 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `20e224dc`
+- Built from commit: `39fafcec`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - Plan
 - Plan
 - pi-subagents-writable-state
-- Changelog
+- [Unreleased]
 - Execute
 - Execute
 - <!-- slug -->
@@ -36,23 +36,24 @@
 - Brainstorm
 - Debt ledger
 - context.md
+- devbox `pi` launch: repair the bench census, then remove the top three fork storms
 
 ## God Nodes (most connected - your core abstractions)
 1. `devbox` - 11 edges
 2. `Execute` - 11 edges
-3. `Slices` - 8 edges
-4. `Plan` - 7 edges
+3. `devbox `pi` launch: repair the bench census, then remove the top three fork storms` - 8 edges
+4. `Slices` - 8 edges
 5. `Plan` - 7 edges
 6. `Plan` - 7 edges
-7. `pi-subagents-writable-state` - 5 edges
-8. `Plan` - 5 edges
-9. `Execute` - 5 edges
-10. `<!-- slug -->` - 5 edges
+7. `Plan` - 7 edges
+8. `pi-subagents-writable-state` - 5 edges
+9. `Plan` - 5 edges
+10. `Execute` - 5 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
 
-## Communities (20 total, 1 thin omitted)
+## Communities (21 total, 1 thin omitted)
 
 ### Community 0 - "Slices"
 Cohesion: 0.13
@@ -82,9 +83,9 @@ Nodes (8): Goal, Plan, Questions & Decisions, Slice 1 — remove the global moun
 Cohesion: 0.25
 Nodes (7): Goal, pi-subagents-writable-state, Questions & Decisions, Slice 1 — policy and contract tests, Slice 2 — docs, Tasks, Verification
 
-### Community 7 - "Changelog"
-Cohesion: 0.29
-Nodes (6): [0.2.0] - 2026-10-30, Added, Added, Changed, Changelog, [Unreleased]
+### Community 7 - "[Unreleased]"
+Cohesion: 0.25
+Nodes (7): [0.2.0] - 2026-10-30, Added, Added, Changed, Changelog, Fixed, [Unreleased]
 
 ### Community 8 - "Execute"
 Cohesion: 0.33
@@ -130,15 +131,19 @@ Nodes (3): Brainstorm, Pain, Questions
 Cohesion: 0.50
 Nodes (3): Debt ledger, pi-parity-fixture-store-drift — 2026-11-01 (scaffold-devbox-repo-tooling), vhs-render-in-sandbox — 2026-11-01 (scaffold-devbox-repo-tooling)
 
+### Community 20 - "devbox `pi` launch: repair the bench census, then remove the top three fork storms"
+Cohesion: 0.18
+Nodes (10): Decisions, devbox `pi` launch: repair the bench census, then remove the top three fork storms, Evidence (read-only scout, 2026-12-03, HEAD 39fafce), Gate — host baseline (Human runs), Goal, Host after phase A — 2026-12-03, HEAD 39fafce + working tree (`bin/devbox` +35/−12, census repaired), Host baseline (before phase A) — 2026-12-03, HEAD 39fafce, idle enough (σ 14 ms), Phase A — remove fork storms 1–3 (`bin/devbox`) (+2 more)
+
 ## Knowledge Gaps
-- **92 isolated node(s):** `Added`, `Changed`, `Added`, `Requirements`, `Install` (+87 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 112 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **101 isolated node(s):** `Added`, `Changed`, `Fixed`, `Added`, `Requirements` (+96 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 122 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `Added`, `Changed`, `Added` to the rest of the system?**
-  _92 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `Added`, `Changed`, `Fixed` to the rest of the system?**
+  _101 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Slices` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

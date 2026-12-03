@@ -6,7 +6,7 @@
   "4": "Plan",
   "5": "Plan",
   "6": "pi-subagents-writable-state",
-  "7": "Changelog",
+  "7": "[Unreleased]",
   "8": "Execute",
   "9": "Execute",
   "10": "<!-- slug -->",
@@ -18,5 +18,6 @@
   "16": "Investigate",
   "17": "Brainstorm",
   "18": "Debt ledger",
-  "19": "context.md"
+  "19": "context.md",
+  "20": "devbox `pi` launch: repair the bench census, then remove the top three fork storms"
 }
