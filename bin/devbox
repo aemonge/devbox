@@ -226,7 +226,7 @@ init_discovery_cache() {
     DEVBOX_DISCOVERY_CACHE_VALID=0
 
     [[ "${EPHEMERAL_STATE:-0}" -eq 0 ]] || return 0
-    mkdir -p -- "${DEVBOX_CACHE_DIR}"
+    [[ -d "${DEVBOX_CACHE_DIR}" ]] || mkdir -p -- "${DEVBOX_CACHE_DIR}"
     chmod 700 "${DEVBOX_CACHE_DIR}"
     command -v base64 >/dev/null 2>&1 || return 0
     if [[ "${DEVBOX_FORCE_PROBE:-0}" == "1" || "${DEVBOX_FORCE_DISCOVERY:-0}" == "1" ]]; then
@@ -433,8 +433,9 @@ bind_runtime_dir() {
     # Host tool state is provisioned on demand: a missing directory is
     # created so the box gets a persistent writable cache home (live test
     # D.1b). Callers that bind many paths batch the mkdirs themselves
-    # (one fork total) via bind_runtime_dir_precreated.
-    mkdir -p -- "${host_p}"
+    # (one fork total) via bind_runtime_dir_precreated. The -d guard skips
+    # a mkdir fork per existing dir: a warm launch creates nothing.
+    [[ -d "${host_p}" ]] || mkdir -p -- "${host_p}"
     bind_runtime_dir_precreated "${host_p}" "${sand_p}"
 }
 
@@ -444,7 +445,7 @@ bind_runtime_dir_created() {
     local host_p="$1"
     local sand_p="$2"
 
-    mkdir -p -- "${host_p}"
+    [[ -d "${host_p}" ]] || mkdir -p -- "${host_p}"
     bind_runtime_dir_precreated "${host_p}" "${sand_p}"
 }
 
@@ -452,7 +453,7 @@ bind_prepared_runtime_dir() {
     local host_p="$1"
     local sand_p="$2"
 
-    mkdir -p -- "${host_p}"
+    [[ -d "${host_p}" ]] || mkdir -p -- "${host_p}"
     add_prepared_bind_once --bind "${host_p}" "${sand_p}"
 }
 
@@ -523,12 +524,12 @@ bind_pi_xdg_resources() {
         add_extra_dir_once "${sand_cache_pi}"
     else
         bind_runtime_dir "${host_state_pi}" "${sand_state_pi}"
-        mkdir -p -- "${host_state_ramona}"
+        [[ -d "${host_state_ramona}" ]] || mkdir -p -- "${host_state_ramona}"
         chmod 0700 -- "${host_state_ramona}"
         bind_runtime_dir_precreated "${host_state_ramona}" "${sand_state_ramona}"
         # Cockpit agents telemetry: the host board and the sandbox sink must
         # share one read-write state dir or sandboxed agents stay invisible.
-        mkdir -p -- "${host_state_cockpit}"
+        [[ -d "${host_state_cockpit}" ]] || mkdir -p -- "${host_state_cockpit}"
         chmod 0700 -- "${host_state_cockpit}"
         bind_runtime_dir_precreated "${host_state_cockpit}" "${sand_state_cockpit}"
         bind_runtime_dir "${host_cache_pi}" "${sand_cache_pi}"
@@ -771,12 +772,27 @@ bind_pi_agent_entry() {
     local sand_p="${SANDBOX_PI_AGENT_ASSEMBLY_DIR}/${resource_path}"
     local resolved_host_p
     local resolved_sand_p
+    local component_path
 
     [[ -e "${host_p}" ]] || return 0
     # realpath must resolve the complete chain, not only a symlink at the leaf:
     # a whole-directory ~/.pi/agent symlink makes every child look non-symlinked
-    # to [[ -L ]], even though its parent still redirects the source.
-    resolved_host_p="$(realpath "${host_p}")"
+    # to [[ -L ]], even though its parent still redirects the source. When the
+    # agent root is already canonical and no component down to the entry is a
+    # symlink, realpath is the identity, so skip the fork (one per entry).
+    if [[ "${PI_AGENT_DIR_REAL}" != "${PI_AGENT_DIR}" ]]; then
+        resolved_host_p="$(realpath "${host_p}")"
+    else
+        resolved_host_p="${host_p}"
+        component_path="${host_p}"
+        while [[ "${component_path}" != "${PI_AGENT_DIR}" ]]; do
+            if [[ -L "${component_path}" ]]; then
+                resolved_host_p="$(realpath "${host_p}")"
+                break
+            fi
+            component_path="${component_path%/*}"
+        done
+    fi
     add_pi_prepared_bind_once "${bind_flag}" "${resolved_host_p}" "${sand_p}"
 
     # Preserve absolute symlink destinations too. Local packages may resolve
@@ -964,6 +980,7 @@ prepare_pi_writable_state() {
     (
         umask 077
         local -a state_dirs=("${PI_AGENT_STATE_SOURCE_ROOT}")
+        local -a missing_state_dirs=()
         local resource_path
         local resource_source
         for resource_path in "${PI_AGENT_STATE_SUBDIRS[@]}"; do
@@ -973,7 +990,13 @@ prepare_pi_writable_state() {
             fi
             state_dirs+=("${resource_source}")
         done
-        mkdir -p -- "${state_dirs[@]}"
+        # mkdir -p is a fork and a no-op for existing dirs: batch only the missing ones.
+        for resource_source in "${state_dirs[@]}"; do
+            [[ -d "${resource_source}" ]] || missing_state_dirs+=("${resource_source}")
+        done
+        if [[ "${#missing_state_dirs[@]}" -gt 0 ]]; then
+            mkdir -p -- "${missing_state_dirs[@]}"
+        fi
     )
     seed_independent_pi_git_cache || exit 1
     if [[ "${PI_AGENT_STATE_IS_INDEPENDENT}" -eq 1 ]]; then
@@ -1049,7 +1072,7 @@ bind_pi_agent_unclaimed_entries() {
     ((had_dotglob)) || shopt -u dotglob
 
     for entry_path in "${entries[@]}"; do
-        entry_name="$(basename -- "${entry_path}")"
+        entry_name="${entry_path##*/}"
         [[ -n "${claimed_entries[${entry_name}]:-}" ]] && continue
         # Automatic exposure stays read-only and inside HOME: unknown
         # entries are configuration until a curated policy claims them.
@@ -2216,7 +2239,7 @@ bind_nvim_resources() {
     # cannot create a new file mountpoint beneath a read-only directory, so a
     # configuration without lazy-lock.json simply keeps the whole tree read-only.
     if [[ -f "${host_nvim_lock}" && "${nvim_config_mounted}" -eq 1 ]]; then
-        mkdir -p -- "${host_devbox_nvim_lock%/*}"
+        [[ -d "${host_devbox_nvim_lock%/*}" ]] || mkdir -p -- "${host_devbox_nvim_lock%/*}"
         if [[ ! -e "${host_devbox_nvim_lock}" ]]; then
             cp -p -- "${host_nvim_lock}" "${host_devbox_nvim_lock}"
         fi

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `just bench`: `devbox pi` fork census and phase trace; `tests/bench.bats`
+  covers the census parsing rules.
 - No-clone install: `install.sh` fetches the main tarball automatically
   when piped (`curl ... | bash`) or with `--remote`; the logo persists to
   `PREFIX/share/devbox/` and renders best-effort via `chafa`/kitty `icat`.
@@ -21,10 +23,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Startup: −44 % wall on the reference host (667 → 375 ms); Pi agent-root
+  entry names come from parameter expansion, `realpath` runs only when a
+  symlink is on the path, and idempotent `mkdir -p` calls sit behind an
+  existence check.
 - Pi integration: pi-subagents state under the agent root (`missions/`,
   `pi-subagents/`, `profiles/`, `agent-memory/`) joins the machine-local
   writable closure instead of mounting read-only or falling on the per-run
   tmpfs.
+
+### Fixed
+
+- `just bench` fork census counted 0 forks on real runs (depth-blind trace
+  regex) and attributed forks to the wrong phase.
 
 ## [0.2.0] - 2026-10-30
 

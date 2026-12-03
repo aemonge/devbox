@@ -137,12 +137,16 @@ in-box commits write to the main repository's object store by default;
 
 ## Performance
 
-Startup measures ~436ms wall on the reference host (baseline 622ms, −30%):
-~20ms bash parse, ~60ms cache-and-discovery, ~86ms host-tool binds, ~181ms
-policy validation and integration closure, ~74ms environment construction,
-~27ms bwrap exec. The remaining cost is the price of the adversarial policy
-validation — the same logic the ~700-assertion suite enforces. Measure with
-`just bench` (hyperfine, phase trace, fork census, hot-line report).
+Startup measures ~375ms wall on the reference host (622ms → 436ms → 667ms →
+375ms; the 667ms was a fork-storm regression the depth-blind census hid):
+~17ms cache, ~18ms bwrap capability, ~6ms namespace probe, ~22ms tool
+discovery, ~100ms host-tool binds, ~119ms runtime/GUI/SSH/project binds,
+~71ms argv build, ~20ms bwrap exec. The remaining cost is the editor-runtime
+prune (a `stat`+`awk` pair per live or stale `run.*.*.*` dir), ~1,100 bash
+function calls in per-mount loops, and three `compgen -e` environment
+passes; a warm `devbox pi` launch still makes 53 external forks. Measure
+with `just bench` (hyperfine, phase trace, depth-complete fork census with
+a `devbox pi` section, hot-line report).
 
 ## Showcase
 
@@ -164,6 +168,7 @@ just check       # lint + fmt-check + test — the one command before a commit
 just install     # ./install.sh --prefix ~/.local (PREFIX=DIR to override)
 just verify      # --version through the installed path
 just record      # render VHS demos to tapes/out/ (host-side: needs ttyd, ffmpeg, Chrome)
+just bench       # hyperfine timings + phase trace + fork census (full timings host-side)
 ```
 
 Scope is Linux-only by design: Bubblewrap is the backend, and there is no
