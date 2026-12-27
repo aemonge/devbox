@@ -479,7 +479,7 @@ PY
         fi
 
         if command -v openspec >/dev/null 2>&1; then
-            output="$(run_validation_devbox -- "${direct_openspec_project}" -q --backend bwrap -x node -e 'const {execFileSync}=require("child_process"); const out=execFileSync("openspec",["list","--json"],{cwd:process.cwd(),encoding:"utf8"}); const parsed=JSON.parse(out); if(parsed.changes?.[0]?.name!=="direct-validation") throw new Error(out); if(out.includes("Note: OpenSpec")) throw new Error("telemetry note in stdout"); process.stdout.write("DIRECT_OPENSPEC_JSON_OK")' 2>&1 || true)"
+            output="$(run_validation_devbox -- "${direct_openspec_project}" -q --backend bwrap -x /usr/bin/node -e 'const {execFileSync}=require("child_process"); const out=execFileSync("openspec",["list","--json"],{cwd:process.cwd(),encoding:"utf8"}); const parsed=JSON.parse(out); if(parsed.changes?.[0]?.name!=="direct-validation") throw new Error(out); if(out.includes("Note: OpenSpec")) throw new Error("telemetry note in stdout"); process.stdout.write("DIRECT_OPENSPEC_JSON_OK")' 2>&1 || true)"
             if [[ "${output}" == 'DIRECT_OPENSPEC_JSON_OK' ]]; then
                 validation_pass 'Test B.9 PASS: direct OpenSpec target emits clean JSON for footer parsing'
             else

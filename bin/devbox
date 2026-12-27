@@ -3502,7 +3502,7 @@ if is_discovery_cache_current "${DEVBOX_CACHE_BWRAP_PATH}" "${DEVBOX_CACHE_BWRAP
     trace_startup "bwrap capability cache hit"
 else
     BWRAP_DISABLE_USERNS_SUPPORTED=0
-    if bwrap --help 2>/dev/null | grep -q -- "--disable-userns"; then
+    if grep -q -- "--disable-userns" < <(bwrap --help 2>/dev/null); then
         BWRAP_DISABLE_USERNS_SUPPORTED=1
     fi
     DEVBOX_CACHE_BWRAP_DISABLE_USERNS_SUPPORTED="${BWRAP_DISABLE_USERNS_SUPPORTED}"

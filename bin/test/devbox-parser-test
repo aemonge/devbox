@@ -205,6 +205,7 @@ run_devbox_process() {
         USER="${USER:-developer}" LOGNAME="${LOGNAME:-${USER:-developer}}" \
         PATH="${DEVBOX_TEST_PATH:-${TEST_BIN}:/usr/local/bin:/usr/bin:/bin}" \
         TERM=xterm-256color LANG=C.UTF-8 \
+        TMPDIR="${TMPDIR:-/tmp}" \
         XDG_CONFIG_HOME="${DEVBOX_TEST_XDG_CONFIG_HOME:-${TEST_HOME}/.config}" \
         XDG_DATA_HOME="${DEVBOX_TEST_XDG_DATA_HOME:-${TEST_HOME}/.local/share}" \
         XDG_STATE_HOME="${DEVBOX_TEST_XDG_STATE_HOME:-${TEST_HOME}/.local/state}" \
