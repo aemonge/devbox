@@ -6,9 +6,9 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1798388105.150172,
-    "seen": 1798392734.0054443,
-    "ast_hash": "f5670765d89417087db727d95cc96509",
+    "mtime": 1798399011.6188464,
+    "seen": 1798399628.1761508,
+    "ast_hash": "432765c7da82bf9678ad6bbb77a7541c",
     "semantic_hash": ""
   },
   "README.md": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "bin/devbox": {
-    "mtime": 1798389733.8733633,
-    "seen": 1798392734.0053394,
-    "ast_hash": "b295cef93db139500f6ded5f5f7747f1",
+    "mtime": 1798397242.523602,
+    "seen": 1798399628.176046,
+    "ast_hash": "c6a39e961679fe0a4f86723818c5c66b",
     "semantic_hash": ""
   },
   "bin/devbox-git": {
@@ -270,9 +270,9 @@
     "semantic_hash": ""
   },
   "bin/test/devbox-parser-test": {
-    "mtime": 1798389763.2458932,
-    "seen": 1798392734.0053833,
-    "ast_hash": "d5b5cd0ae13cb0baccd64c5f28983733",
+    "mtime": 1798399020.2549992,
+    "seen": 1798399628.1760952,
+    "ast_hash": "92274dd67c63e2e99976d1a34540a792",
     "semantic_hash": ""
   },
   "bin/test/devbox-pi-parity-test": {
@@ -363,6 +363,12 @@
     "mtime": 1798392703.8507383,
     "seen": 1798392734.005465,
     "ast_hash": "553a8ebe8b52aedf715be1d98f33c4b2",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-27-pi-extension-config-ro-mounts.md": {
+    "mtime": 1798399595.9291716,
+    "seen": 1798399628.1761687,
+    "ast_hash": "075b334c1305f9b72af4ca00e74f5e0c",
     "semantic_hash": ""
   }
 }

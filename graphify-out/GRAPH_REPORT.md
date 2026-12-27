@@ -1,17 +1,17 @@
 # Graph Report - devbox  (2026-12-27)
 
 ## Corpus Check
-- 60 files · ~62,477 words
+- 60 files · ~62,635 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 4)
 
 ## Summary
-- 628 nodes · 1048 edges · 52 communities (24 shown, 28 thin omitted)
+- 629 nodes · 1049 edges · 52 communities (24 shown, 28 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2f1d40ed`
+- Built from commit: `3183fcd1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -157,12 +157,12 @@ Cohesion: 0.47
 Nodes (5): error(), PROGRAM_NAME, REMOTE_TARBALL_URL, install.sh script, usage()
 
 ### Community 51 - "Read-only mounts for pi extension config dirs (ponytail, pi-openappa)"
-Cohesion: 0.22
-Nodes (8): Follow-ups (not in this plan), Goal, Questions & Decisions, Read-only mounts for pi extension config dirs (ponytail, pi-openappa), Review Focus, Slice 1 — loop + parser test (RED → GREEN), Slice 2 — CHANGELOG, Verification
+Cohesion: 0.20
+Nodes (9): Follow-ups (not in this plan), Goal, Questions & Decisions, Read-only mounts for pi extension config dirs (ponytail, pi-openappa), Review Focus, Slice 1 — loop + parser test (RED → GREEN), Slice 2 — CHANGELOG, Validation follow-up (2026-12-27, test-only) (+1 more)
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `PROGRAM_NAME`, `REMOTE_TARBALL_URL`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 320 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 321 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions

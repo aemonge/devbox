@@ -276,9 +276,9 @@
     "semantic_hash": ""
   },
   "bin/test/devbox-pi-parity-test": {
-    "mtime": 1798382937.7007027,
-    "seen": 1798392734.0053859,
-    "ast_hash": "81b0f2b1009338ae236dbf100dbbf700",
+    "mtime": 1798401095.7149262,
+    "seen": 1798402106.2533798,
+    "ast_hash": "ef1e9212bd12e3317a77980d69a1d10f",
     "semantic_hash": ""
   },
   "bin/test/devbox-pi-state-test": {
@@ -366,9 +366,9 @@
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-27-pi-extension-config-ro-mounts.md": {
-    "mtime": 1798399595.9291716,
-    "seen": 1798399628.1761687,
-    "ast_hash": "075b334c1305f9b72af4ca00e74f5e0c",
+    "mtime": 1798402086.1905293,
+    "seen": 1798402106.253476,
+    "ast_hash": "fdbbce3a5ccf905bc2d92e27553779e2",
     "semantic_hash": ""
   }
 }

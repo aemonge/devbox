@@ -1,17 +1,17 @@
 # Graph Report - devbox  (2026-12-27)
 
 ## Corpus Check
-- 59 files · ~61,062 words
+- 60 files · ~62,477 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 4)
 
 ## Summary
-- 618 nodes · 1035 edges · 51 communities (23 shown, 28 thin omitted)
+- 628 nodes · 1048 edges · 52 communities (24 shown, 28 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8a8323b8`
+- Built from commit: `2f1d40ed`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -42,6 +42,7 @@
 - bench-census.py
 - install.sh
 - manifest.json
+- Read-only mounts for pi extension config dirs (ponytail, pi-openappa)
 
 ## God Nodes (most connected - your core abstractions)
 1. `install.sh script` - 3 edges
@@ -49,11 +50,11 @@
 3. `error()` - 2 edges
 4. `usage()` - 2 edges
 5. `main()` - 2 edges
-6. `chunks` - 1 edges
-7. `PROGRAM_NAME` - 1 edges
-8. `REMOTE_TARBALL_URL` - 1 edges
-9. `Fork census over a `bash -x` trace of a shell script. usage: bench-census.py…` - 1 edges
-10. `External command a traced line forks, or None when it runs in-process.` - 1 edges
+6. `PROGRAM_NAME` - 1 edges
+7. `REMOTE_TARBALL_URL` - 1 edges
+8. `Fork census over a `bash -x` trace of a shell script. usage: bench-census.py…` - 1 edges
+9. `External command a traced line forks, or None when it runs in-process.` - 1 edges
+10. `chunks` - 1 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -61,7 +62,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (51 total, 28 thin omitted)
+## Communities (52 total, 28 thin omitted)
 
 ### Community 0 - "Slices"
 Cohesion: 0.13
@@ -155,9 +156,13 @@ Nodes (7): Goal, Questions & Decisions, Slice 1 — `bin/devbox` userns probe, S
 Cohesion: 0.47
 Nodes (5): error(), PROGRAM_NAME, REMOTE_TARBALL_URL, install.sh script, usage()
 
+### Community 51 - "Read-only mounts for pi extension config dirs (ponytail, pi-openappa)"
+Cohesion: 0.22
+Nodes (8): Follow-ups (not in this plan), Goal, Questions & Decisions, Read-only mounts for pi extension config dirs (ponytail, pi-openappa), Review Focus, Slice 1 — loop + parser test (RED → GREEN), Slice 2 — CHANGELOG, Verification
+
 ## Knowledge Gaps
 - **2 isolated node(s):** `PROGRAM_NAME`, `REMOTE_TARBALL_URL`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 312 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 320 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
@@ -168,7 +173,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Slices` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Should `devbox` be split into smaller, more focused modules?**
-  _Cohesion score 0.05048518227117755 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05032258064516129 - nodes in this community are weakly interconnected._
 - **Should `devbox-parser-test` be split into smaller, more focused modules?**
   _Cohesion score 0.037037037037037035 - nodes in this community are weakly interconnected._
 - **Should `devbox-live-extended-test` be split into smaller, more focused modules?**
