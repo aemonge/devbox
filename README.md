@@ -99,6 +99,10 @@ share one developer box; other Pi configuration stays read-only unless
 writable closure. Its worktrees default to a `worktrees/` folder beside the
 project, outside the writable target: pass `PI_SUBAGENTS_WORKTREE_DIR` pointing
 inside the target, or `--add-rw` it, before requesting `worktree: true`.
+pi-cache-optimizer statistics under the Pi agent root
+(`pi-cache-optimizer-stats.d/`) share that writable closure.
+pi-vctx ref stores under the Pi agent root (`vctx/`) share that
+writable closure.
 
 A linked worktree target mounts its git metadata transparently: the `.git`
 gitfile points at the worktree gitdir, and its `commondir` names the main

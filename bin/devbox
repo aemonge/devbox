@@ -3176,6 +3176,11 @@ PI_AGENT_STATE_SUBDIRS=(
     pi-subagents
     profiles
     agent-memory
+    # pi-cache-optimizer writes its stats shards under the agent root.
+    pi-cache-optimizer-stats.d
+    # pi-vctx writes its per-session ref store under the agent root; read-only,
+    # its context projection throws before it applies.
+    vctx
 )
 # TODO(devbox-plugin-integrity): validate Pi extensions/packages before startup,
 # including symlink containment, manifests, entry points, and a private fingerprint cache.

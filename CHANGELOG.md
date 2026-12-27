@@ -31,6 +31,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `pi-subagents/`, `profiles/`, `agent-memory/`) joins the machine-local
   writable closure instead of mounting read-only or falling on the per-run
   tmpfs.
+- Pi integration: the pi-cache-optimizer stats directory under the agent root
+  (`pi-cache-optimizer-stats.d/`) joins the machine-local writable closure
+  instead of mounting read-only or falling on the per-run tmpfs.
+- Pi integration: the pi-vctx ref store under the agent root (`vctx/`) joins
+  the machine-local writable closure instead of mounting read-only or
+  falling on the per-run tmpfs.
 
 ### Fixed
 
