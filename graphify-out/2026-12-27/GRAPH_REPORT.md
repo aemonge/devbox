@@ -1,17 +1,17 @@
-# Graph Report - devbox  (2026-12-03)
+# Graph Report - devbox  (2026-12-27)
 
 ## Corpus Check
-- 49 files · ~96,116 words
+- 59 files · ~61,062 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 18 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 3)
+- Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 4)
 
 ## Summary
-- 151 nodes · 130 edges · 21 communities (20 shown, 1 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 618 nodes · 1035 edges · 51 communities (23 shown, 28 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `39fafcec`
+- Built from commit: `8a8323b8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,23 +37,31 @@
 - Debt ledger
 - context.md
 - devbox `pi` launch: repair the bench census, then remove the top three fork storms
+- pi-cache-optimizer-writable-state
+- Three pre-existing gate failures: userns probe race, parser TMPDIR, B.9 node shim
+- bench-census.py
+- install.sh
+- manifest.json
 
 ## God Nodes (most connected - your core abstractions)
-1. `devbox` - 11 edges
-2. `Execute` - 11 edges
-3. `devbox `pi` launch: repair the bench census, then remove the top three fork storms` - 8 edges
-4. `Slices` - 8 edges
-5. `Plan` - 7 edges
-6. `Plan` - 7 edges
-7. `Plan` - 7 edges
-8. `pi-subagents-writable-state` - 5 edges
-9. `Plan` - 5 edges
-10. `Execute` - 5 edges
+1. `install.sh script` - 3 edges
+2. `fork_name()` - 3 edges
+3. `error()` - 2 edges
+4. `usage()` - 2 edges
+5. `main()` - 2 edges
+6. `chunks` - 1 edges
+7. `PROGRAM_NAME` - 1 edges
+8. `REMOTE_TARBALL_URL` - 1 edges
+9. `Fork census over a `bash -x` trace of a shell script. usage: bench-census.py…` - 1 edges
+10. `External command a traced line forks, or None when it runs in-process.` - 1 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
 
-## Communities (21 total, 1 thin omitted)
+## Import Cycles
+- None detected.
+
+## Communities (51 total, 28 thin omitted)
 
 ### Community 0 - "Slices"
 Cohesion: 0.13
@@ -135,15 +143,37 @@ Nodes (3): Debt ledger, pi-parity-fixture-store-drift — 2026-11-01 (scaffold-d
 Cohesion: 0.18
 Nodes (10): Decisions, devbox `pi` launch: repair the bench census, then remove the top three fork storms, Evidence (read-only scout, 2026-12-03, HEAD 39fafce), Gate — host baseline (Human runs), Goal, Host after phase A — 2026-12-03, HEAD 39fafce + working tree (`bin/devbox` +35/−12, census repaired), Host baseline (before phase A) — 2026-12-03, HEAD 39fafce, idle enough (σ 14 ms), Phase A — remove fork storms 1–3 (`bin/devbox`) (+2 more)
 
+### Community 27 - "pi-cache-optimizer-writable-state"
+Cohesion: 0.11
+Nodes (17): Evidence (read-only scouts, 2026-12-27, HEAD `b4448b6`), Global Constraints, pi-cache-optimizer-writable-state, Questions & Decisions, Review Focus, Slice 1 — policy and contract tests (red → green), Slice 2 — live probe (edit in-box, run on the host), Slice 3 — docs (+9 more)
+
+### Community 37 - "Three pre-existing gate failures: userns probe race, parser TMPDIR, B.9 node shim"
+Cohesion: 0.25
+Nodes (7): Goal, Questions & Decisions, Slice 1 — `bin/devbox` userns probe, Slice 2 — `bin/test/devbox-parser-test` TMPDIR passthrough, Slice 3 — `bin/test/devbox-live-test` B.9, Three pre-existing gate failures: userns probe race, parser TMPDIR, B.9 node shim, Verification
+
+### Community 41 - "install.sh"
+Cohesion: 0.47
+Nodes (5): error(), PROGRAM_NAME, REMOTE_TARBALL_URL, install.sh script, usage()
+
 ## Knowledge Gaps
-- **101 isolated node(s):** `Added`, `Changed`, `Fixed`, `Added`, `Requirements` (+96 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 122 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 isolated node(s):** `PROGRAM_NAME`, `REMOTE_TARBALL_URL`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 312 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **What connects `Added`, `Changed`, `Fixed` to the rest of the system?**
-  _101 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **What connects `PROGRAM_NAME`, `REMOTE_TARBALL_URL` to the rest of the system?**
+  _2 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Slices` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+- **Should `devbox` be split into smaller, more focused modules?**
+  _Cohesion score 0.05048518227117755 - nodes in this community are weakly interconnected._
+- **Should `devbox-parser-test` be split into smaller, more focused modules?**
+  _Cohesion score 0.037037037037037035 - nodes in this community are weakly interconnected._
+- **Should `devbox-live-extended-test` be split into smaller, more focused modules?**
+  _Cohesion score 0.1038961038961039 - nodes in this community are weakly interconnected._
+- **Should `devbox-opencode-preflight-test` be split into smaller, more focused modules?**
+  _Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected._
+- **Should `pi-cache-optimizer-writable-state` be split into smaller, more focused modules?**
+  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._

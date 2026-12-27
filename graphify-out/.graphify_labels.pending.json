@@ -28,5 +28,6 @@
   "47": "devbox-pi-title.ts",
   "48": "devbox-test-adapter",
   "49": "fake-runtime",
-  "50": "devbox-pi-tool-probe.ts"
+  "50": "devbox-pi-tool-probe.ts",
+  "51": "Read-only mounts for pi extension config dirs (ponytail, pi-openappa)"
 }
