@@ -2422,6 +2422,20 @@ bind_appa_config() {
     info "AppA integration: mounted appa configuration read-only"
 }
 
+# Plain read-only ~/.config/<name> dirs for pi extensions that keep config
+# there. Credential-bearing dirs (gcloud, browser cookies, mcp.json) stay
+# out on purpose.
+bind_extension_config_dirs() {
+    local name host_dir
+    for name in ponytail pi-openappa; do
+        host_dir="${XDG_CONFIG_HOME:-${HOST_HOME}/.config}/${name}"
+        [[ -d "${host_dir}" ]] || continue
+        opt_ro_bind_dir "${host_dir}" "${SANDBOX_CONFIG_DIR}/${name}"
+        bind_symlink_targets_in_dir --ro-bind "${host_dir}"
+        info "Config integration: mounted ${name} configuration read-only"
+    done
+}
+
 bind_opencode_state() {
     local relative_path
     local host_config_root="${XDG_CONFIG_HOME:-${HOST_HOME}/.config}"
@@ -3679,6 +3693,7 @@ bind_user_openspec_schemas
 bind_nearest_project_openspec
 bind_opencode_state
 bind_appa_config
+bind_extension_config_dirs
 bind_nvim_resources
 prepare_pi_command_guard
 prepare_opencode_command_guard

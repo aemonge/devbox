@@ -80,6 +80,7 @@ mkdir -p -- \
     "${LINKED_PI_AGENTS}" "${LINKED_PI_TASKFLOWS}" \
     "${TEST_HOME}/.config/opencode/agents" "${TEST_HOME}/.config/openspec" \
     "${TEST_HOME}/.config/nvim/scripts" \
+    "${TEST_HOME}/.config/ponytail" "${TEST_HOME}/.config/pi-openappa" \
     "${TEST_HOME}/.local/share/nvim/lazy/lazy.nvim" \
     "${TEST_HOME}/.local/state/nvim" "${TEST_HOME}/.cache/nvim" \
     "${TEST_HOME}/.local/share/openspec/schemas/ramona-idea" \
@@ -112,6 +113,8 @@ printf 'lens-config\n' >"${TEST_HOME}/.pi-lens/config.json"
 printf 'vim.g.devbox_fixture_config = true\n' >"${LINKED_NVIM_INIT}"
 ln -s "${LINKED_NVIM_INIT}" "${TEST_HOME}/.config/nvim/init.lua"
 printf '{}\n' >"${TEST_HOME}/.config/nvim/lazy-lock.json"
+printf '{"defaultMode":"lite"}\n' >"${TEST_HOME}/.config/ponytail/config.json"
+printf '{}\n' >"${TEST_HOME}/.config/pi-openappa/settings.json"
 printf 'plugin data\n' >"${TEST_HOME}/.local/share/nvim/fixture.txt"
 printf 'existing plugin\n' >"${TEST_HOME}/.local/share/nvim/lazy/lazy.nvim/fixture.txt"
 printf '%s\n' '#!/usr/bin/env bash' 'exec nvim --server "$NVIM" --remote "$1"' >"${TEST_HOME}/.config/nvim/scripts/opencode-editor"
@@ -593,6 +596,14 @@ assert_sequence_contains 'existing Neovim plugins remain read-only' --ro-bind "$
 assert_sequence_absent 'the host Neovim plugin directory is never writable' --bind "${TEST_HOME}/.local/share/nvim/lazy" "${TEST_HOME}/.local/share/nvim/lazy"
 assert_sequence_contains 'lazy-lock uses one writable devbox state file' --bind "${TEST_HOME}/.local/state/devbox/nvim/lazy-lock.json" "${TEST_HOME}/.config/nvim/lazy-lock.json"
 assert_sequence_absent 'the host Neovim configuration directory stays read-only' --bind "${TEST_HOME}/.config/nvim" "${TEST_HOME}/.config/nvim"
+assert_sequence_contains 'ponytail configuration is mounted read-only' \
+    --ro-bind "${TEST_HOME}/.config/ponytail" "${TEST_HOME}/.config/ponytail"
+assert_sequence_absent 'ponytail configuration is never writable' \
+    --bind "${TEST_HOME}/.config/ponytail" "${TEST_HOME}/.config/ponytail"
+assert_sequence_contains 'pi-openappa configuration is mounted read-only' \
+    --ro-bind "${TEST_HOME}/.config/pi-openappa" "${TEST_HOME}/.config/pi-openappa"
+assert_sequence_absent 'pi-openappa configuration is never writable' \
+    --bind "${TEST_HOME}/.config/pi-openappa" "${TEST_HOME}/.config/pi-openappa"
 assert_sequence_contains 'Neovim runtime state remains writable' --bind "${TEST_HOME}/.local/state/nvim" "${TEST_HOME}/.local/state/nvim"
 assert_sequence_contains 'Neovim cache remains writable' --bind "${TEST_HOME}/.cache/nvim" "${TEST_HOME}/.cache/nvim"
 assert_sequence_contains 'working Neovim editor bridge is mounted read-only' --ro-bind "${TEST_HOME}/.config/nvim/scripts/opencode-editor" "${TEST_HOME}/.config/nvim/scripts/opencode-editor"
@@ -765,10 +776,17 @@ rm "${TEST_HOME}/.pi/agent/agents" "${TEST_HOME}/.pi/agent/taskflows"
 ln -s "${TEST_ROOT}/missing-agents" "${TEST_HOME}/.pi/agent/agents"
 ln -s "${TEST_ROOT}/missing-taskflows" "${TEST_HOME}/.pi/agent/taskflows"
 rm -rf -- "${TEST_HOME}/.local/share/openspec/schemas"
+rm -rf -- "${TEST_HOME}/.config/ponytail" "${TEST_HOME}/.config/pi-openappa"
 run_devbox pi -- "${TEST_PROJECT}" -q
+assert_sequence_contains 'skipped-dir runs still mount the nvim configuration' \
+    --ro-bind "${TEST_HOME}/.config/nvim" "${TEST_HOME}/.config/nvim"
 assert_bind_destination_absent 'broken Pi agent symlinks are skipped safely' "${TEST_HOME}/.pi/agent/agents"
 assert_bind_destination_absent 'broken Pi Taskflow symlinks are skipped safely' "${TEST_HOME}/.pi/agent/taskflows"
 assert_bind_destination_absent 'missing user schemas are skipped safely' "${TEST_HOME}/.local/share/openspec/schemas"
+assert_bind_destination_absent 'missing ponytail configuration is skipped safely' \
+    "${TEST_HOME}/.config/ponytail"
+assert_bind_destination_absent 'missing pi-openappa configuration is skipped safely' \
+    "${TEST_HOME}/.config/pi-openappa"
 
 assert_devbox_failure \
     'missing commands fail before sandbox launch with a clear diagnostic' \

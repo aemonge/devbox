@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pi integration: `~/.config/ponytail` and `~/.config/pi-openappa` mount
+  read-only through one loop (`bind_extension_config_dirs`), so ponytail and
+  the appa gate see the host's config inside the box. A host `/appa off` now
+  applies inside the box too (including `--locked`); re-enable on the host.
 - `just bench`: `devbox pi` fork census and phase trace; `tests/bench.bats`
   covers the census parsing rules.
 - No-clone install: `install.sh` fetches the main tarball automatically
