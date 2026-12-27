@@ -174,6 +174,22 @@ Host receipts (Human, one pass):
       `~/.pi/agent/extensions/hide-thinking-label.ts` (RPC-unsafe extension,
       outside this repo).
 
+## Validation follow-up (2026-12-27, test-only)
+
+The host `--validate` run reached the `devbox-pi-parity-test` registry
+comparison for the first time and failed on *order* only (identical command
+sets). `pi-lazy-packages` loads `settings.json` → `lazyPackages`
+sequentially, fastest-first by the *previous* launch's timings
+(`~/.pi/agent/cache/pi-lazy-packages/timings.json`, rewritten every
+launch; `load.ts:25-36,64`), so command registration order drifts between
+launches and between host and box (three in-box runs, three orders). Fix: `summarize_rpc` sorts
+`commands`, pinned by a two-fixture self-check (`RPC command parity is
+independent of lazy-package registration order`).
+
+- [x] RED at the new `fail`, GREEN after the sort; `just lint`, `just
+      fmt-check`, `bin/test/devbox-static-test` exit 0 (worker and main)
+- [x] Host re-run of `./bin/devbox -- --validate` fully green (Human, 2026-12-27)
+
 ## Follow-ups (not in this plan)
 
 - M1: `bind_symlink_targets_in_dir` (`bin/devbox:2350`) calls `realpath`

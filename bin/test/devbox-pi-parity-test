@@ -342,7 +342,7 @@ if commands is None or state is None or tools is None:
 counts = collections.Counter(commands)
 tool_counts = collections.Counter(tools)
 print(json.dumps({
-    "commands": commands,
+    "commands": sorted(commands),
     "duplicates": sorted(name for name, count in counts.items() if count > 1),
     "state": state,
     "work_focus_count": tool_counts["work_focus"],
@@ -369,6 +369,23 @@ if summarize_rpc "${BLANK_RPC_FIXTURE}" >/dev/null 2>&1; then
     fail 'malformed non-empty RPC output was accepted'
 fi
 pass 'malformed non-empty RPC output still fails closed'
+
+cat >"${TEST_ROOT}/order-a-rpc.jsonl" <<'JSONL'
+{"command":"get_commands","data":{"commands":[{"name":"colors"},{"name":"ponytail"}]}}
+{"command":"get_state","data":{"model":{"provider":"provider","id":"model"},"thinkingLevel":"high"}}
+{"type":"extension_ui_request","message":"DEVBOX_TOOLS:[]"}
+JSONL
+cat >"${TEST_ROOT}/order-b-rpc.jsonl" <<'JSONL'
+{"command":"get_commands","data":{"commands":[{"name":"ponytail"},{"name":"colors"}]}}
+{"command":"get_state","data":{"model":{"provider":"provider","id":"model"},"thinkingLevel":"high"}}
+{"type":"extension_ui_request","message":"DEVBOX_TOOLS:[]"}
+JSONL
+order_a_summary="$(summarize_rpc "${TEST_ROOT}/order-a-rpc.jsonl")"
+order_b_summary="$(summarize_rpc "${TEST_ROOT}/order-b-rpc.jsonl")"
+[[ "${order_a_summary}" == "${order_b_summary}" ]] ||
+    fail "RPC registry parity depends on lazy-package registration order \
+(${order_a_summary} vs ${order_b_summary})"
+pass 'RPC command parity is independent of lazy-package registration order'
 
 # Package management and sandbox-awareness noise differs between host and
 # box by design: pi self-manages packages only on the writable host, and
