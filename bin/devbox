@@ -2188,6 +2188,13 @@ bind_nvim_resources() {
 
     [[ "${ALLOW_NVIM_REMOTE}" -eq 1 ]] || return 0
 
+    # Host Neovim mirrors the pi terminal buffer here for the in-box session to
+    # read back; absent until the first terminal starts.
+    if [[ -d /tmp/pi-host ]]; then
+        opt_ro_bind_dir /tmp/pi-host /tmp/pi-host
+        info "Neovim integration: mounted host terminal mirror /tmp/pi-host read-only"
+    fi
+
     if is_project_owned_path "${sandbox_nvim_config}"; then
         # The selected project is this configuration tree: the project bind
         # owns it (writable unless --ro), so the read-only resource mounts and

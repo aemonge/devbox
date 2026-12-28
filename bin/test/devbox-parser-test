@@ -11,6 +11,7 @@ readonly TEST_ROOT
 cleanup() {
     rm -rf -- "${TEST_ROOT}"
     rm -f -- "${X11_SOCKET:-}"
+    rmdir -- /tmp/pi-host 2>/dev/null || true
 }
 trap cleanup EXIT
 
@@ -93,7 +94,7 @@ mkdir -p -- \
     "${TEST_HOME}/.pi-lens" "${TEST_HOME}/.aws/sso/cache" "${TEST_HOME}/.aws/cli/cache" \
     "${EXTERNAL_PNPM_HOME}/bin" "$(dirname "${EXTERNAL_PI_TARGET}")" "$(dirname "${EXTERNAL_PI_STORE_TARGET}")" \
     "${UNSAFE_PNPM_HOME}/bin" "$(dirname "${UNSAFE_PI_TARGET}")" "${UNSAFE_PNPM_HOME}/store" \
-    "${RUNTIME_DIR}" /tmp/.X11-unix
+    "${RUNTIME_DIR}" /tmp/.X11-unix /tmp/pi-host
 chmod 0700 -- "${RUNTIME_DIR}"
 
 printf '{"packages":["%s",{"source":"%s","extensions":["+absolute.ts"]},"npm:ignored","./packages/relative"]}\n' \
@@ -589,6 +590,10 @@ assert_sequence_contains 'OpenCode config is writable in the shared box' --bind 
 assert_sequence_contains 'OpenCode data is writable in the shared box' --bind "${TEST_HOME}/.local/share/opencode" "${TEST_HOME}/.local/share/opencode"
 assert_sequence_contains 'Neovim editor handoff state is shared with the host' --bind "${TEST_HOME}/.local/state/opencode" "${TEST_HOME}/.local/state/opencode"
 assert_sequence_contains 'host Neovim configuration is mounted read-only' --ro-bind "${TEST_HOME}/.config/nvim" "${TEST_HOME}/.config/nvim"
+assert_sequence_contains 'host Neovim terminal mirror is mounted read-only' \
+    --ro-bind /tmp/pi-host /tmp/pi-host
+assert_sequence_absent 'host Neovim terminal mirror is never writable' \
+    --bind /tmp/pi-host /tmp/pi-host
 assert_sequence_contains 'symlinked Neovim configuration targets remain visible read-only' --ro-bind "${LINKED_NVIM_INIT}" "${LINKED_NVIM_INIT}"
 assert_sequence_contains 'host Neovim plugin data is mounted read-only' --ro-bind "${TEST_HOME}/.local/share/nvim" "${TEST_HOME}/.local/share/nvim"
 assert_sequence_contains 'missing Neovim plugins install into dedicated devbox data' --bind "${TEST_HOME}/.local/share/devbox/nvim/lazy" "${TEST_HOME}/.local/share/nvim/lazy"

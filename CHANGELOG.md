@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Neovim integration: a host `/tmp/pi-host` directory (the host Neovim
+  terminal mirror) mounts read-only when present, so an in-box session can
+  read the terminal log the host Neovim writes there.
 - Pi integration: `~/.config/ponytail` and `~/.config/pi-openappa` mount
   read-only through one loop (`bind_extension_config_dirs`), so ponytail and
   the appa gate see the host's config inside the box. A host `/appa off` now
