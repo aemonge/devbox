@@ -1,0 +1,374 @@
+{
+  ".github/workflows/ci.yml": {
+    "mtime": 1798382937.698617,
+    "seen": 1798392734.00533,
+    "ast_hash": "dbbce6ca2a3a0a724d0990cabdb2f5ae",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1798399011.6188464,
+    "seen": 1798399628.1761508,
+    "ast_hash": "432765c7da82bf9678ad6bbb77a7541c",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1798388105.149172,
+    "seen": 1798392734.0054476,
+    "ast_hash": "eeaa62b857db89238bf250cededbf3a9",
+    "semantic_hash": ""
+  },
+  "bin/devbox-agent-context.md": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.0054512,
+    "ast_hash": "6f81f59d5e73df7cccd0aa2794d52531",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-30-pi-subagents-writable-state.md": {
+    "mtime": 1798382937.7025557,
+    "seen": 1798392734.005454,
+    "ast_hash": "5304d409b80d34b08a721f69bca56945",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-remove-config-openspec-mount/.openspec.yaml": {
+    "mtime": 1798382937.7059975,
+    "seen": 1798392734.0054092,
+    "ast_hash": "fcc3881ba000e226b672dc6c730448db",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-remove-config-openspec-mount/plan.md": {
+    "mtime": 1798382937.7059975,
+    "seen": 1798392734.0054686,
+    "ast_hash": "e13e98fbf1ad3017bc021d5beee58457",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/.openspec.yaml": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.005415,
+    "ast_hash": "eb16e0f2f83c40be30a38b673fa43230",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/1-brainstorm.md": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.0054715,
+    "ast_hash": "8bc4a9425c1a26c25d0faf0df8c7af81",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/2-investigate.md": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.005474,
+    "ast_hash": "8955d24e256240834b474816581b2d31",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/3-plan.md": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.005477,
+    "ast_hash": "0e5b4c3bac0e90ccf9ba9e733eaca35c",
+    "semantic_hash": ""
+  },
+  "openspec/changes/archive/2026-11-24-worktree-gitfile-mount/4-execute.md": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.0054793,
+    "ast_hash": "3738cf25badc3d6e27d0c462b9113c26",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/.openspec.yaml": {
+    "mtime": 1798382937.706138,
+    "seen": 1798392734.0054185,
+    "ast_hash": "ae3527bcdb02a5b0c24e9101c8631c67",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/1-brainstorm.md": {
+    "mtime": 1798382937.7064872,
+    "seen": 1798392734.005482,
+    "ast_hash": "8c956fe0c5d076825025aee92e8195c7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/2-investigate.md": {
+    "mtime": 1798382937.7064872,
+    "seen": 1798392734.0054848,
+    "ast_hash": "165d5d5d2c80995337ee337adffa1ee1",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/3-plan.md": {
+    "mtime": 1798382937.7064872,
+    "seen": 1798392734.0054874,
+    "ast_hash": "6803b2b3ecba29e9cc08d72544fcf889",
+    "semantic_hash": ""
+  },
+  "openspec/changes/showcase-install-and-logo/4-execute.md": {
+    "mtime": 1798382937.7064872,
+    "seen": 1798392734.0054898,
+    "ast_hash": "a5bf92866b0e2cb37253a53d655f3fcd",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/.openspec.yaml": {
+    "mtime": 1798382937.7064872,
+    "seen": 1798392734.005422,
+    "ast_hash": "083044fda835ef498a0a8efa2447f553",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/1-brainstorm.md": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.0054927,
+    "ast_hash": "6c2e862471b124f0b7966a9cb3f0f7b4",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/2-investigate.md": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.005495,
+    "ast_hash": "91b95beb468bdc48ab1217c6e22a09d7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/3-plan.md": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.005498,
+    "ast_hash": "ec8d15d3c2e82968c37ac991462da5d7",
+    "semantic_hash": ""
+  },
+  "openspec/changes/speed-up-devbox-startup/4-execute.md": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.0055003,
+    "ast_hash": "59c8a39583a605501120bfe0714504c2",
+    "semantic_hash": ""
+  },
+  "openspec/config.yaml": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.0054252,
+    "ast_hash": "1e5a0703127b519e56851ed4b5155217",
+    "semantic_hash": ""
+  },
+  "openspec/learnings/debt.md": {
+    "mtime": 1798382937.7067552,
+    "seen": 1798392734.005503,
+    "ast_hash": "498667029108f833e4d982af8d85248c",
+    "semantic_hash": ""
+  },
+  "openspec/schemas/micro/schema.yaml": {
+    "mtime": 1798382937.707283,
+    "seen": 1798392734.0054288,
+    "ast_hash": "f7a5992bb4bb71134c743dea09aaeecb",
+    "semantic_hash": ""
+  },
+  "openspec/schemas/micro/templates/plan.md": {
+    "mtime": 1798382937.7073596,
+    "seen": 1798392734.0055065,
+    "ast_hash": "9d9976e9270190eae4c47795d092a7ff",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/context.md": {
+    "mtime": 1798382937.7146056,
+    "seen": 1798392734.0055096,
+    "ast_hash": "22445b009b8cb78426d62eeecbc6e9ea",
+    "semantic_hash": ""
+  },
+  "logo.png": {
+    "mtime": 1798382937.704625,
+    "seen": 1798392734.0055125,
+    "ast_hash": "9afb183c8bc24958856c18c7cde9a107",
+    "semantic_hash": ""
+  },
+  "tapes/out/install.gif": {
+    "mtime": 1798382937.7136252,
+    "seen": 1798392734.0055153,
+    "ast_hash": "f7cd12d3228ba99290a8280a05fb3ca8",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-03-devbox-pi-launch-fork-storms.md": {
+    "mtime": 1798382937.7026634,
+    "seen": 1798392734.005457,
+    "ast_hash": "e8c0798c54bf3d517c1600dd80918cad",
+    "semantic_hash": ""
+  },
+  ".engram/manifest.json": {
+    "mtime": 1798382937.6984632,
+    "seen": 1798392734.0053077,
+    "ast_hash": "164cb3751dac4642ca007e95930f3abc",
+    "semantic_hash": ""
+  },
+  "bin/devbox": {
+    "mtime": 1798397242.523602,
+    "seen": 1798399628.176046,
+    "ast_hash": "c6a39e961679fe0a4f86723818c5c66b",
+    "semantic_hash": ""
+  },
+  "bin/devbox-git": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.0053442,
+    "ast_hash": "adcb3658a35471d440b6f18ce3efb78f",
+    "semantic_hash": ""
+  },
+  "bin/devbox-opencode-guard": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.0053484,
+    "ast_hash": "8c91dc61c13197a82d161214c68405b0",
+    "semantic_hash": ""
+  },
+  "bin/devbox-opencode-integrity": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.0053518,
+    "ast_hash": "4aae995221fe24d17cbe015d31b5b0d7",
+    "semantic_hash": ""
+  },
+  "bin/devbox-pi-guard": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.0053542,
+    "ast_hash": "6f7e989264d92ab4e017a43813444b3a",
+    "semantic_hash": ""
+  },
+  "bin/devbox-pi-title.ts": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.005357,
+    "ast_hash": "cdc6ab5a0f4fdbb692714868fa78e442",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-agent-context-test": {
+    "mtime": 1798382937.6996248,
+    "seen": 1798392734.00536,
+    "ast_hash": "88a41888f137ebdc6a58ace87d2785d6",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-cache-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053623,
+    "ast_hash": "72fe5ea012729037dc939a5521a94348",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-git-identity-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053644,
+    "ast_hash": "6fc5f3d457fbf457be98e155ef0021f0",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-git-policy-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053675,
+    "ast_hash": "caaea9e59b2dc865753eddaee6654d1a",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-live-extended-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053706,
+    "ast_hash": "bef50a927eb725fbe4abf1ac32c8702a",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-live-test": {
+    "mtime": 1798389795.1854692,
+    "seen": 1798392734.0053732,
+    "ast_hash": "50d93fa5796e13fe777a5120a40e6299",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-opencode-integrity-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.005378,
+    "ast_hash": "5d621fc88ff4e885c9b08d83f09b0cd2",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-opencode-preflight-test": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053806,
+    "ast_hash": "85425715e93398fc94965e4779b709a7",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-parser-test": {
+    "mtime": 1798399020.2549992,
+    "seen": 1798399628.1760952,
+    "ast_hash": "92274dd67c63e2e99976d1a34540a792",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-pi-parity-test": {
+    "mtime": 1798401095.7149262,
+    "seen": 1798402106.2533798,
+    "ast_hash": "ef1e9212bd12e3317a77980d69a1d10f",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-pi-state-test": {
+    "mtime": 1798388034.021748,
+    "seen": 1798392734.0053887,
+    "ast_hash": "23da022bd6ba89fe31ddff6d43424394",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-pi-tool-probe.ts": {
+    "mtime": 1798382937.7007027,
+    "seen": 1798392734.0053914,
+    "ast_hash": "b52027cc07c4eae5ee43a994864354c2",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-pty-test": {
+    "mtime": 1798382937.7016249,
+    "seen": 1798392734.005394,
+    "ast_hash": "c5024c403866e419bbc235daff3c066e",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-skills-symlink-test": {
+    "mtime": 1798382937.7016249,
+    "seen": 1798392734.0053961,
+    "ast_hash": "8914505e7a4308bea2b1e7ac0a857c6f",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-static-test": {
+    "mtime": 1798382937.7016249,
+    "seen": 1798392734.0053985,
+    "ast_hash": "aab00800ce30ef02212f24642380ca27",
+    "semantic_hash": ""
+  },
+  "bin/test/devbox-test-adapter": {
+    "mtime": 1798382937.7016249,
+    "seen": 1798392734.005401,
+    "ast_hash": "55844e6a733e50e3942d9b2b24fca0af",
+    "semantic_hash": ""
+  },
+  "install.sh": {
+    "mtime": 1798382937.704625,
+    "seen": 1798392734.005403,
+    "ast_hash": "6a2bb973caf176b3f15d594c8a2ff99c",
+    "semantic_hash": ""
+  },
+  "scripts/bench": {
+    "mtime": 1798382937.7073596,
+    "seen": 1798392734.005432,
+    "ast_hash": "b15bb0599691f84b00e5ee3175e67b71",
+    "semantic_hash": ""
+  },
+  "scripts/bench-census.py": {
+    "mtime": 1798382937.707524,
+    "seen": 1798392734.005435,
+    "ast_hash": "b98136d2e6a0a74905e300f91395bd80",
+    "semantic_hash": ""
+  },
+  "scripts/probe-pi-parity": {
+    "mtime": 1798382937.707524,
+    "seen": 1798392734.0054379,
+    "ast_hash": "5c57962bb749763d79e5c39e03e80cc0",
+    "semantic_hash": ""
+  },
+  "tests/fixtures/fake-runtime": {
+    "mtime": 1798382937.7146575,
+    "seen": 1798392734.0054407,
+    "ast_hash": "857016fc7b7108ee619bcde11df7d8cc",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-27-pi-cache-optimizer-writable-state.md": {
+    "mtime": 1798389493.707026,
+    "seen": 1798392734.0054595,
+    "ast_hash": "7c2040ad595e33a79ceb2218e2c3905b",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-27-pi-vctx-writable-state.md": {
+    "mtime": 1798389493.708026,
+    "seen": 1798392734.0054622,
+    "ast_hash": "efca7d0c9907b010e798c50a4a82c971",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-27-pre-existing-gate-fixes.md": {
+    "mtime": 1798392703.8507383,
+    "seen": 1798392734.005465,
+    "ast_hash": "553a8ebe8b52aedf715be1d98f33c4b2",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-12-27-pi-extension-config-ro-mounts.md": {
+    "mtime": 1798402086.1905293,
+    "seen": 1798402106.253476,
+    "ast_hash": "fdbbce3a5ccf905bc2d92e27553779e2",
+    "semantic_hash": ""
+  }
+}

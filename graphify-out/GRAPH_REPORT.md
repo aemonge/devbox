@@ -1,17 +1,17 @@
-# Graph Report - devbox  (2026-12-27)
+# Graph Report - devbox  (2026-12-28)
 
 ## Corpus Check
-- 60 files · ~62,635 words
+- 60 files · ~62,738 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 7, .bats 5, .gz 4)
 
 ## Summary
-- 629 nodes · 1049 edges · 52 communities (24 shown, 28 thin omitted)
+- 629 nodes · 1050 edges · 52 communities (24 shown, 28 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3183fcd1`
+- Built from commit: `d684dc0e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -173,7 +173,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Slices` be split into smaller, more focused modules?**
   _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Should `devbox` be split into smaller, more focused modules?**
-  _Cohesion score 0.05032258064516129 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.050451612903225806 - nodes in this community are weakly interconnected._
 - **Should `devbox-parser-test` be split into smaller, more focused modules?**
   _Cohesion score 0.037037037037037035 - nodes in this community are weakly interconnected._
 - **Should `devbox-live-extended-test` be split into smaller, more focused modules?**
